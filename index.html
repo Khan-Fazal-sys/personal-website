@@ -19,6 +19,9 @@
   <meta property="og:title" content="Fazal Khan · Senior Software Engineer & AI Architect" />
   <meta property="og:description" content="Senior Software Engineer & AI Architect building scalable backend systems, AI/ML pipelines, cloud infrastructure, and security research." />
   <meta property="og:image" content="https://personal-website-one-mu-65.vercel.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Fazal Khan · Senior Software Engineer & AI Architect" />
   <meta property="og:url" content="https://personal-website-one-mu-65.vercel.app/" />
   <meta property="og:site_name" content="Fazal Khan" />
 
@@ -764,6 +767,23 @@
     }
     .project-links a:hover { color: #ffffff; }
     .project-links svg { width: 16px; height: 16px; }
+    .projects-more { margin-top: 1.5rem; }
+    .projects-more a {
+      color: #a8c7f5;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color 0.25s ease;
+    }
+    .projects-more a:hover { color: #ffffff; text-decoration: underline; }
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
     .project-todo {
       color: #8ba7d5;
       font-size: 0.8rem;
@@ -1228,6 +1248,7 @@
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
@@ -1269,7 +1290,6 @@
 
         <p class="hero-sub">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <!-- VERIFY: "USA · GMT-5" location — no specific city/state given; confirm timezone wording (GMT-5 vs UTC-5 / Eastern Time) -->
           <span>USA · GMT-5</span>
           <span class="accent">· Backend · AI · DevOps · Security</span>
         </p>
@@ -1389,6 +1409,69 @@
       </div>
     </section>
 
+    <!-- ===================== PROJECTS ===================== -->
+    <section id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <h2 id="projects-heading">Projects</h2>
+        <div class="project-grid">
+          <article class="project-card tilt">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11" cy="14" r="2.5"/><line x1="13" y1="16" x2="15.5" y2="18.5"/></svg>
+            <h3>RAG Portal</h3>
+            <p>Containerized document Q&amp;A: upload PDF or TXT files and ask questions answered by a locally hosted LLM, with source documents shown alongside each answer.</p>
+            <div class="project-tech"><span>FastAPI</span><span>LangChain</span><span>Ollama</span><span>ChromaDB</span><span>Streamlit</span><span>Docker</span></div>
+            <div class="project-links">
+              <a href="https://github.com/Khan-Fazal-sys/rag_portal" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5 0 17.7 3.4 22.1 8.1 23.6c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.5 8.1-5.9 8.1-11.1C24 5.9 18.6.5 12 .5z"/></svg>
+                View code<span class="sr-only"> for RAG Portal on GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card tilt">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+            <h3>Customer Churn Predictor</h3>
+            <p>End-to-end ML project: a Gradient Boosting churn model served through a FastAPI REST API, with MLflow experiment tracking, tests, and a GitHub Actions CI pipeline.</p>
+            <div class="project-tech"><span>Python</span><span>XGBoost</span><span>FastAPI</span><span>MLflow</span><span>Docker</span><span>CI/CD</span></div>
+            <div class="project-links">
+              <a href="https://github.com/Khan-Fazal-sys/churn_prediction" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5 0 17.7 3.4 22.1 8.1 23.6c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.5 8.1-5.9 8.1-11.1C24 5.9 18.6.5 12 .5z"/></svg>
+                View code<span class="sr-only"> for Customer Churn Predictor on GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card tilt">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+            <h3>Autumn Journal</h3>
+            <p>Cross-platform private journaling app for Android, iOS and web, with Supabase auth, mood tracking, favourites, and private photo storage behind short-lived signed URLs.</p>
+            <div class="project-tech"><span>TypeScript</span><span>React Native</span><span>Expo</span><span>Supabase</span><span>Postgres</span></div>
+            <div class="project-links">
+              <a href="https://github.com/Khan-Fazal-sys/autumn_mobile_app" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5 0 17.7 3.4 22.1 8.1 23.6c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.5 8.1-5.9 8.1-11.1C24 5.9 18.6.5 12 .5z"/></svg>
+                View code<span class="sr-only"> for Autumn Journal on GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="project-card tilt">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8" r="1.5"/></svg>
+            <h3>U-Net from Scratch</h3>
+            <p>PyTorch implementation of the original U-Net paper for binary semantic segmentation, with training, evaluation and prediction scripts, Dice/IoU metrics, and unit tests.</p>
+            <div class="project-tech"><span>PyTorch</span><span>Computer Vision</span><span>Deep Learning</span><span>Testing</span></div>
+            <div class="project-links">
+              <a href="https://github.com/Khan-Fazal-sys/U-Net-implementation" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5 0 17.7 3.4 22.1 8.1 23.6c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.5 8.1-5.9 8.1-11.1C24 5.9 18.6.5 12 .5z"/></svg>
+                View code<span class="sr-only"> for U-Net from Scratch on GitHub</span>
+              </a>
+            </div>
+          </article>
+        </div>
+        <p class="projects-more">
+          <a href="https://github.com/Khan-Fazal-sys?tab=repositories" target="_blank" rel="noopener noreferrer">More projects on GitHub →</a>
+        </p>
+      </div>
+    </section>
+
     <!-- ===================== SECURITY ===================== -->
     <section id="security" aria-labelledby="security-heading">
       <div class="container">
@@ -1425,7 +1508,6 @@
 
             <p class="location">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <!-- VERIFY: "USA · GMT-5" location — no specific city/state given; verify timezone wording -->
               USA · GMT-5
             </p>
           </div>
@@ -1517,6 +1599,7 @@
     mark('.about-highlights', 150);
     mark('.skills-grid > *', 70);
     mark('.timeline > *', 120);
+    mark('.project-grid > *', 90);
     mark('.security-grid > *', 60);
     mark('.contact-grid > *', 120);
 
