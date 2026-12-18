@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://personal-website-one-mu-65.vercel.app/sitemap.xml

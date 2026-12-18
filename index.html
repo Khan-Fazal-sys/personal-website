@@ -7,7 +7,7 @@
 
   <title>Fazal Khan · Senior Software Engineer & AI Architect</title>
   <meta name="description" content="Senior Software Engineer & AI Architect building scalable backend systems, AI/ML pipelines, cloud infrastructure, and security research." />
-  <link rel="canonical" href="[TODO_URL]" />
+  <link rel="canonical" href="https://personal-website-one-mu-65.vercel.app/" />
 
   <meta name="theme-color" content="#0b0d10" />
   <meta name="color-scheme" content="dark" />
@@ -18,15 +18,15 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Fazal Khan · Senior Software Engineer & AI Architect" />
   <meta property="og:description" content="Senior Software Engineer & AI Architect building scalable backend systems, AI/ML pipelines, cloud infrastructure, and security research." />
-  <meta property="og:image" content="/og.png" />
-  <meta property="og:url" content="[TODO_URL]" />
+  <meta property="og:image" content="https://personal-website-one-mu-65.vercel.app/og.png" />
+  <meta property="og:url" content="https://personal-website-one-mu-65.vercel.app/" />
   <meta property="og:site_name" content="Fazal Khan" />
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Fazal Khan · Senior Software Engineer & AI Architect" />
   <meta name="twitter:description" content="Senior Software Engineer & AI Architect building scalable backend systems, AI/ML pipelines, cloud infrastructure, and security research." />
-  <meta name="twitter:image" content="/og.png" />
+  <meta name="twitter:image" content="https://personal-website-one-mu-65.vercel.app/og.png" />
 
   <!-- Fonts: preconnect + single Inter link with display=swap; system-font fallback stack -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -44,7 +44,7 @@
     "name": "Fazal Khan",
     "jobTitle": "Senior Software Engineer & AI Architect",
     "email": "mailto:khanfa719@gmail.com",
-    "url": "[TODO_URL]",
+    "url": "https://personal-website-one-mu-65.vercel.app/",
     "sameAs": [
       "https://github.com/Khan-Fazal-sys",
       "https://huggingface.co/Khan719"
@@ -806,6 +806,26 @@
       font-size: clamp(0.88rem, 2.5vw, 0.95rem);
       color: #c9ddf3;
     }
+    .timeline-points {
+      list-style: none;
+      margin-top: 0.4rem;
+      display: grid;
+      gap: 0.3rem;
+    }
+    .timeline-points li {
+      position: relative;
+      padding-left: 1rem;
+      font-size: clamp(0.88rem, 2.5vw, 0.95rem);
+      color: #c9ddf3;
+    }
+    .timeline-points li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0.6em;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #3b82f6;
+    }
 
     /* ============================================================
        SECURITY & CERTS
@@ -959,6 +979,21 @@
     .contact-form button:hover { background: #2563eb; box-shadow: 0 8px 24px -6px #3b82f6; }
     .contact-form button svg { width: 18px; height: 18px; transition: transform 0.3s ease; }
     .contact-form button:hover svg { transform: translate(4px, -4px); }
+    .contact-form button:disabled {
+      opacity: 0.7;
+      cursor: progress;
+    }
+    .contact-form input[aria-invalid="true"],
+    .contact-form textarea[aria-invalid="true"] {
+      border-color: #f87171;
+    }
+    .form-status {
+      font-size: 0.9rem;
+      min-height: 1.4em;
+    }
+    .form-status:empty { display: none; }
+    .form-status.success { color: #4ade80; }
+    .form-status.error   { color: #fca5a5; }
     .contact-fallback {
       margin-top: 1rem;
       font-size: 0.88rem;
@@ -997,7 +1032,7 @@
         align-items: flex-start;
         gap: 1rem;
       }
-      .timeline-item .year { min-width: 100px; }
+      .timeline-item .year { min-width: 150px; white-space: nowrap; }
       .contact-grid {
         grid-template-columns: 1fr 1.5fr;
         gap: 2.5rem;
@@ -1290,7 +1325,6 @@
             </div>
           </div>
           <div class="about-highlights">
-            <!-- VERIFY: "3+ years" claim vs 2019–now experience timeline below (~6 years) -->
             <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg> 3+ years full-stack &amp; systems</p>
             <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg> AI/ML &amp; LLM production pipelines</p>
             <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg> Cloud &amp; DevOps (Docker, Linux)</p>
@@ -1316,8 +1350,7 @@
           </div>
           <div class="skill-category tilt">
             <h3>DevOps</h3>
-            <span class="skill-tag">Docker</span><span class="skill-tag">Linux</span><span class="skill-tag">Git</span><span class="skill-tag">Cloud</span><span class="skill-tag">CI/CD</span>
-            <!-- VERIFY: Kubernetes (K8s) is mentioned in the Experience section but is absent from this skills list -->
+            <span class="skill-tag">Docker</span><span class="skill-tag">Kubernetes</span><span class="skill-tag">Linux</span><span class="skill-tag">Git</span><span class="skill-tag">Cloud</span><span class="skill-tag">CI/CD</span>
           </div>
           <div class="skill-category tilt">
             <h3>Databases</h3>
@@ -1338,28 +1371,18 @@
     <!-- ===================== EXPERIENCE ===================== -->
     <section id="experience" aria-labelledby="experience-heading">
       <div class="container">
-        <h2 id="experience-heading">Experience Timeline</h2>
+        <h2 id="experience-heading">Experience</h2>
         <div class="timeline">
           <div class="timeline-item">
-            <span class="year">2023 – Now</span>
+            <span class="year"><time datetime="2023-04">Apr 2023</time> – Present</span>
             <div>
               <h3>Senior Software Engineer / AI Architect</h3>
-              <p>Leading AI-powered backend systems, RAG pipelines, and security audits.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="year">2021 – 2023</span>
-            <div>
-              <h3>Backend &amp; DevOps Engineer</h3>
-              <!-- VERIFY: "K8s" is mentioned here but absent from the Skills section above -->
-              <p>Scalable microservices, Docker/K8s, cloud migrations, API design.</p>
-            </div>
-          </div>
-          <div class="timeline-item">
-            <span class="year">2019 – 2021</span>
-            <div>
-              <h3>Security Researcher &amp; ML Engineer</h3>
-              <p>Vulnerability assessment, secure coding, and ML-based threat detection.</p>
+              <ul class="timeline-points">
+                <li>Leading AI-powered backend systems and LLM-based RAG pipelines.</li>
+                <li>Building scalable microservices with Docker/K8s, cloud migrations, and API design.</li>
+                <li>Running security audits and vulnerability assessments, applying secure coding practices.</li>
+                <li>Developing ML-based threat detection.</li>
+              </ul>
             </div>
           </div>
         </div>
@@ -1407,7 +1430,8 @@
             </p>
           </div>
 
-          <form class="contact-form" method="POST" action="https://formspree.io/f/xnppplaw" novalidate>
+          <!-- Without JS the browser validates and posts normally; with JS it submits in place (see script) -->
+          <form class="contact-form" method="POST" action="https://formspree.io/f/xnppplaw">
             <label for="cf-name">Name</label>
             <input type="text" id="cf-name" name="name" autocomplete="name" required placeholder="Your name" />
 
@@ -1423,13 +1447,18 @@
 
             <button type="submit">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
-              Send Message
+              <span class="btn-label">Send Message</span>
             </button>
+
+            <p class="form-status" role="status" aria-live="polite"></p>
 
             <p class="contact-fallback">
               Prefer email? <a href="mailto:khanfa719@gmail.com">khanfa719@gmail.com</a>
             </p>
           </form>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -1687,61 +1716,116 @@
         });
       }
     }
+
+    /* ---------- 8. Mobile navigation ---------- */
+    var menuToggle = document.querySelector('.menu-toggle');
+    var navigation = document.getElementById('primary-navigation');
+
+    if (menuToggle && navigation) {
+      var isMenuOpen = function () { return navigation.classList.contains('open'); };
+
+      var setMenu = function (open) {
+        menuToggle.setAttribute('aria-expanded', String(open));
+        menuToggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+        navigation.classList.toggle('open', open);
+      };
+
+      menuToggle.addEventListener('click', function () { setMenu(!isMenuOpen()); });
+
+      $$('a', navigation).forEach(function (link) {
+        link.addEventListener('click', function () { setMenu(false); });
+      });
+
+      /* Escape closes the menu and returns focus — only when it is actually open */
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isMenuOpen()) {
+          setMenu(false);
+          menuToggle.focus();
+        }
+      });
+
+      document.addEventListener('click', function (e) {
+        if (isMenuOpen() && !menuToggle.contains(e.target) && !navigation.contains(e.target)) {
+          setMenu(false);
+        }
+      });
+
+      window.addEventListener('resize', function () {
+        if (window.innerWidth > 768 && isMenuOpen()) setMenu(false);
+      });
+    }
+
+    /* ---------- 9. Contact form: validate + submit in place via Formspree ---------- */
+    var form = document.querySelector('.contact-form');
+    if (form && window.fetch && window.FormData) {
+      form.noValidate = true;                       /* JS takes over validation */
+      var statusEl = form.querySelector('.form-status');
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var btnLabel = submitBtn && submitBtn.querySelector('.btn-label');
+      var fields = $$('input[required], textarea[required]', form);
+
+      var setStatus = function (type, msg) {
+        if (!statusEl) return;
+        statusEl.className = 'form-status ' + type;
+        statusEl.textContent = msg;
+      };
+
+      var setBusy = function (busy) {
+        if (!submitBtn) return;
+        submitBtn.disabled = busy;
+        if (btnLabel) btnLabel.textContent = busy ? 'Sending…' : 'Send Message';
+      };
+
+      var isValid = function (f) { return f.value.trim() !== '' && f.checkValidity(); };
+
+      /* Clear the error state as soon as a field becomes valid */
+      fields.forEach(function (f) {
+        f.addEventListener('input', function () {
+          if (f.getAttribute('aria-invalid') === 'true' && isValid(f)) f.setAttribute('aria-invalid', 'false');
+        });
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var invalid = fields.filter(function (f) {
+          var bad = !isValid(f);
+          f.setAttribute('aria-invalid', bad ? 'true' : 'false');
+          return bad;
+        });
+        if (invalid.length) {
+          setStatus('error', 'Please enter your name, a valid email address, and a message.');
+          invalid[0].focus();
+          return;
+        }
+
+        setBusy(true);
+        setStatus('', '');
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        }).then(function (res) {
+          if (res.ok) {
+            form.reset();
+            setStatus('success', 'Thanks! Your message was sent. I\u2019ll get back to you soon.');
+            return;
+          }
+          return res.json().then(function (data) {
+            var msg = data && data.errors && data.errors.length
+              ? data.errors.map(function (er) { return er.message; }).join(' ')
+              : 'Something went wrong.';
+            throw new Error(msg);
+          }, function () { throw new Error('Something went wrong.'); });
+        }).catch(function (err) {
+          /* fetch() rejects with a TypeError on network failure — show a friendly message instead */
+          var msg = err instanceof TypeError ? 'Network error.' : (err && err.message) || 'Something went wrong.';
+          setStatus('error', msg + ' Please try again or email me directly.');
+        }).then(function () { setBusy(false); });
+      });
+    }
   })();
-  
-    /* ---------- Mobile navigation ---------- */
-
-  var menuToggle = document.querySelector('.menu-toggle');
-  var navigation = document.getElementById('primary-navigation');
-
-  if (menuToggle && navigation) {
-    function closeMenu() {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation menu');
-      navigation.classList.remove('open');
-    }
-
-    function toggleMenu() {
-      var isOpen =
-        menuToggle.getAttribute('aria-expanded') === 'true';
-
-      menuToggle.setAttribute('aria-expanded', String(!isOpen));
-      menuToggle.setAttribute(
-        'aria-label',
-        isOpen ? 'Open navigation menu' : 'Close navigation menu'
-      );
-
-      navigation.classList.toggle('open', !isOpen);
-    }
-
-    menuToggle.addEventListener('click', toggleMenu);
-
-    navigation.querySelectorAll('a').forEach(function (link) {
-      link.addEventListener('click', closeMenu);
-    });
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') {
-        closeMenu();
-        menuToggle.focus();
-      }
-    });
-
-    document.addEventListener('click', function (event) {
-      if (
-        !menuToggle.contains(event.target) &&
-        !navigation.contains(event.target)
-      ) {
-        closeMenu();
-      }
-    });
-
-    window.addEventListener('resize', function () {
-      if (window.innerWidth > 768) {
-        closeMenu();
-      }
-    });
-  }
   </script>
 
   <!-- Google tag (gtag.js) — kept verbatim per spec -->
