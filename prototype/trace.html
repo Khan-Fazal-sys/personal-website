@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fazal Khan: trace prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #E9ECE6;
+    --ink: #18201D;
+    --graphite: #5D6762;
+    --rule: #C4CAC2;
+    --petrol: #2C6A8A;
+    --violet: #6E56B8;
+    --signal: #D9A923;
+
+    /* Type scale: 17 / 21 / 28 / 44 / 88 */
+    --s-body: 1.0625rem;
+    --s-2: 1.3125rem;
+    --s-3: 1.75rem;
+    --s-4: 2.75rem;
+    --s-5: clamp(3.25rem, 9.5vw, 5.5rem);
+
+    --gutter: clamp(1.25rem, 4vw, 3rem);
+    --labelw: 15.5rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-stretch: 100%;
+    font-size: var(--s-body);
+    line-height: 1.5;
+    font-feature-settings: "tnum" 0;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+  .wrap { max-width: 74rem; margin: 0 auto; padding-inline: var(--gutter); }
+
+  /* ---------- Top links ---------- */
+  .top { display: flex; justify-content: flex-end; gap: 1.75rem; padding-block: 1.5rem; }
+  .top a { text-decoration: none; font-stretch: 85%; font-weight: 500; color: var(--graphite); }
+  .top a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(2rem, 7vh, 5rem) clamp(4rem, 10vh, 7rem); }
+  .hero h1 {
+    margin: 0;
+    font-size: var(--s-5);
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: -0.025em;
+  }
+  .role {
+    margin: 1.25rem 0 0;
+    max-width: 36rem;
+    font-size: var(--s-2);
+    line-height: 1.4;
+  }
+
+  /* ---------- Trace ---------- */
+  .trace { margin: clamp(2.5rem, 6vh, 4rem) 0 0; }
+  .plot { position: relative; }
+  .axis, .span { display: grid; grid-template-columns: var(--labelw) 1fr; }
+  .axis { height: 1.75rem; border-bottom: 1px solid var(--ink); }
+  .axis-track { position: relative; }
+  .tick {
+    position: absolute; bottom: .35rem;
+    left: calc(var(--t) / 2017 * 100%);
+    transform: translateX(-50%);
+    font-size: .8125rem; font-stretch: 68%; font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--graphite);
+    white-space: nowrap;
+  }
+  .tick:first-child { transform: none; }
+  .gridlines {
+    position: absolute; pointer-events: none;
+    top: 1.75rem; bottom: 0; left: var(--labelw); right: 0;
+  }
+  .gridlines i {
+    position: absolute; top: 0; bottom: 0; width: 1px;
+    left: calc(var(--t) / 2017 * 100%);
+    background: var(--rule);
+  }
+
+  .spans { list-style: none; margin: 0; padding: 0; position: relative; }
+  .span { min-height: 2.25rem; align-items: center; }
+  .span + .span { border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+  .label {
+    display: flex; align-items: baseline; gap: .5rem;
+    padding-left: calc(var(--depth) * 1.1rem);
+    padding-right: 1rem;
+    font-stretch: 68%;
+    white-space: nowrap; overflow: hidden;
+  }
+  .op { font-weight: 600; }
+  .svc { color: var(--graphite); font-size: .875rem; overflow: hidden; text-overflow: ellipsis; }
+  .track { position: relative; height: 100%; min-height: 2.25rem; }
+  .bar {
+    position: absolute; top: 50%; height: .875rem; margin-top: -.4375rem;
+    left: calc(var(--start) / 2017 * 100%);
+    width: max(3px, calc((var(--end) - var(--start)) / 2017 * 100%));
+    border-radius: 1px;
+    transform-origin: left center;
+  }
+  .span[data-kind="backend"] .bar { background: var(--petrol); }
+  .span[data-kind="ai"] .bar { background: var(--violet); }
+  .span[data-kind="security"] .bar { background: var(--signal); }
+  .span.root .bar { background: var(--ink); height: 1.375rem; margin-top: -.6875rem; }
+  .span.root .op { font-weight: 700; }
+
+  .dur {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    left: calc(var(--end) / 2017 * 100% + .5rem);
+    font-size: .8125rem; font-stretch: 68%; font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap; color: var(--graphite);
+  }
+  .dur.before { left: auto; right: calc((1 - var(--start) / 2017) * 100% + .5rem); }
+  .dur.in { left: auto; right: calc((1 - var(--end) / 2017) * 100% + .5rem); color: var(--paper); }
+
+  .trace-foot {
+    display: grid; grid-template-columns: var(--labelw) 1fr;
+    margin-top: 1.25rem;
+  }
+  .trace-foot figcaption { grid-column: 2; max-width: 40rem; color: var(--graphite); }
+  .trace-foot figcaption strong { color: var(--ink); font-weight: 600; }
+
+  .key {
+    grid-column: 2;
+    list-style: none; margin: 1rem 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; gap: .5rem 1.5rem;
+    font-size: .875rem; font-stretch: 85%;
+  }
+  .key li { display: flex; align-items: center; gap: .5rem; }
+  .key li::before { content: ""; width: 1.25rem; height: .625rem; border-radius: 1px; background: var(--c); box-shadow: inset 0 0 0 var(--b, 0) var(--ink); }
+
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; margin-top: clamp(2.5rem, 6vh, 3.5rem); }
+  .btn {
+    display: inline-block; padding: .8rem 1.4rem;
+    background: var(--ink); color: var(--paper);
+    border-radius: 3px; text-decoration: none;
+    font-weight: 600; font-stretch: 100%;
+  }
+  .btn:hover { background: var(--petrol); }
+  .link { font-weight: 500; text-underline-offset: .25em; }
+
+  /* ---------- Work ---------- */
+  .work { padding-block: clamp(3rem, 8vh, 6rem) clamp(4rem, 12vh, 8rem); border-top: 1px solid var(--ink); }
+  .work-head { display: grid; grid-template-columns: var(--labelw) 1fr; align-items: baseline; }
+  .work h2 { margin: 0; font-size: var(--s-4); font-stretch: 125%; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; }
+  .work-head p { margin: 0; max-width: 34rem; color: var(--graphite); }
+
+  .projects { list-style: none; margin: 2.75rem 0 0; padding: 0; border-bottom: 1px solid var(--rule); }
+  .project { border-top: 1px solid var(--rule); }
+  .project h3 { margin: 0; font-size: inherit; font-weight: inherit; }
+  .row {
+    all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
+    display: grid; grid-template-columns: var(--labelw) 1fr 2.5rem; align-items: center;
+    padding-block: 1.25rem;
+  }
+  .row:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .pname { display: block; font-size: var(--s-2); font-weight: 650; line-height: 1.25; padding-right: 1rem; }
+  .psum { display: block; color: var(--graphite); font-size: .9375rem; line-height: 1.35; margin-top: .15rem; padding-right: 1rem; }
+
+  .path { display: flex; gap: 2px; min-width: 0; }
+  .path span {
+    flex: 1 1 0; min-width: 0;
+    padding: .35rem .5rem;
+    font-size: .8125rem; font-stretch: 62%; font-weight: 600; line-height: 1.2;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: var(--paper); border-radius: 1px;
+  }
+  .path [data-kind="ui"] { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .path [data-kind="backend"] { background: var(--petrol); }
+  .path [data-kind="ai"] { background: var(--violet); }
+  .path [data-kind="security"] { background: var(--signal); color: var(--ink); }
+
+  .toggle { justify-self: end; position: relative; width: 1rem; height: 1rem; transition: transform 220ms ease; }
+  .toggle::before, .toggle::after { content: ""; position: absolute; background: var(--ink); left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; }
+  .toggle::after { transform: rotate(90deg); }
+  .row:hover .pname { text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+  .project.open .toggle { transform: rotate(45deg); }
+
+  .detail { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms ease; }
+  .detail-inner { overflow: hidden; visibility: hidden; transition: visibility 0s 240ms; }
+  .project.open .detail { grid-template-rows: 1fr; }
+  .project.open .detail-inner { visibility: visible; transition: visibility 0s; }
+  .detail-body { display: grid; grid-template-columns: var(--labelw) 1fr; padding-bottom: 1.75rem; }
+  .detail-body > div { grid-column: 2; max-width: 40rem; }
+  .detail-body p { margin: 0; }
+  .detail-body dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.25rem; margin: 1rem 0; font-size: .9375rem; }
+  .detail-body dt { color: var(--graphite); }
+  .detail-body dd { margin: 0; }
+
+  .more { margin: 2rem 0 0; }
+
+  /* ---------- Load sequence: spans draw in request order ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .bar { animation: draw var(--d, 320ms) cubic-bezier(.25,.7,.25,1) var(--delay, 0ms) both; }
+    .dur { animation: show 200ms ease calc(var(--delay, 0ms) + var(--d, 320ms)) both; }
+    @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    @keyframes show { from { opacity: 0; } to { opacity: 1; } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .detail, .detail-inner, .toggle { transition: none; }
+  }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 760px) {
+    :root { --labelw: 9.5rem; }
+    .tick.minor, .gridlines i.minor { display: none; }
+    .svc { display: none; }
+    .trace-foot, .work-head, .detail-body { grid-template-columns: 1fr; }
+    .trace-foot figcaption, .key, .detail-body > div { grid-column: 1; }
+    .work-head p { margin-top: .75rem; }
+    .row { grid-template-columns: 1fr 2rem; row-gap: .85rem; }
+    .row .path { grid-column: 1; grid-row: 2; }
+    .row .toggle { grid-column: 2; grid-row: 1; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top wrap" aria-label="Main">
+  <a href="#work">Work</a>
+  <a href="https://github.com/Khan-Fazal-sys" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <a href="mailto:khanfa719@gmail.com">Email</a>
+</nav>
+
+<main>
+  <section class="hero wrap" aria-labelledby="hero-heading">
+    <h1 id="hero-heading">Fazal Khan</h1>
+    <p class="role">I build backend systems and AI pipelines, and the security around them. Senior software engineer and AI architect, based in the US.</p>
+
+    <!-- PLACEHOLDER TIMINGS: replace start/end values with a real trace from RAG Portal. -->
+    <figure class="trace" aria-labelledby="trace-caption">
+      <div class="plot">
+      <div class="axis" aria-hidden="true">
+        <span></span>
+        <span class="axis-track">
+          <span class="tick" style="--t:0">0 ms</span>
+          <span class="tick minor" style="--t:500">500</span>
+          <span class="tick" style="--t:1000">1,000</span>
+          <span class="tick minor" style="--t:1500">1,500</span>
+          <span class="tick" style="--t:2000">2,000</span>
+        </span>
+      </div>
+      <div class="gridlines" aria-hidden="true">
+        <i class="minor" style="--t:500"></i><i style="--t:1000"></i><i class="minor" style="--t:1500"></i><i style="--t:2000"></i>
+      </div>
+
+      <ol class="spans">
+        <li class="span root" data-kind="backend" style="--depth:0;--start:0;--end:2017;--delay:0ms;--d:1300ms">
+          <span class="label"><span class="op">POST /ask</span><span class="svc">FastAPI</span></span>
+          <span class="track"><span class="bar"></span><span class="dur in">2,017 ms</span></span>
+        </li>
+        <li class="span" data-kind="security" style="--depth:1;--start:0;--end:5;--delay:120ms">
+          <span class="label"><span class="op">validate input</span><span class="svc">Pydantic</span></span>
+          <span class="track"><span class="bar"></span><span class="dur">5 ms</span></span>
+        </li>
+        <li class="span" data-kind="backend" style="--depth:1;--start:5;--end:58;--delay:220ms">
+          <span class="label"><span class="op">retrieve context</span><span class="svc">LangChain</span></span>
+          <span class="track"><span class="bar"></span><span class="dur">53 ms</span></span>
+        </li>
+        <li class="span" data-kind="ai" style="--depth:2;--start:6;--end:44;--delay:300ms">
+          <span class="label"><span class="op">embed question</span><span class="svc">Ollama</span></span>
+          <span class="track"><span class="bar"></span><span class="dur">38 ms</span></span>
+        </li>
+        <li class="span" data-kind="backend" style="--depth:2;--start:45;--end:57;--delay:380ms">
+          <span class="label"><span class="op">find top passages</span><span class="svc">ChromaDB</span></span>
+          <span class="track"><span class="bar"></span><span class="dur">12 ms</span></span>
+        </li>
+        <li class="span" data-kind="backend" style="--depth:1;--start:58;--end:61;--delay:460ms">
+          <span class="label"><span class="op">build prompt</span><span class="svc">LangChain</span></span>
+          <span class="track"><span class="bar"></span><span class="dur">3 ms</span></span>
+        </li>
+        <li class="span" data-kind="ai" style="--depth:1;--start:61;--end:2009;--delay:520ms;--d:760ms">
+          <span class="label"><span class="op">generate answer</span><span class="svc">Ollama, Llama 3</span></span>
+          <span class="track"><span class="bar"></span><span class="dur in">1,948 ms</span></span>
+        </li>
+        <li class="span" data-kind="backend" style="--depth:1;--start:2009;--end:2015;--delay:1280ms">
+          <span class="label"><span class="op">attach sources</span><span class="svc">FastAPI</span></span>
+          <span class="track"><span class="bar"></span><span class="dur before">6 ms</span></span>
+        </li>
+      </ol>
+      </div>
+
+      <div class="trace-foot">
+        <figcaption id="trace-caption">One question answered by <strong>RAG Portal</strong>, a document Q&amp;A system I built. Checking the input, finding the right passages and building the prompt take 61&nbsp;ms. The other 1.95&nbsp;seconds is the local model writing its answer.</figcaption>
+        <ul class="key" aria-label="Color key">
+          <li style="--c:transparent;--b:1.5px">Interface</li>
+          <li style="--c:var(--petrol)">Backend and infrastructure</li>
+          <li style="--c:var(--violet)">AI and ML</li>
+          <li style="--c:var(--signal)">Security</li>
+        </ul>
+      </div>
+    </figure>
+
+    <div class="actions">
+      <a class="btn" href="mailto:khanfa719@gmail.com">Email me</a>
+      <a class="link" href="#work">See the work</a>
+    </div>
+  </section>
+
+  <section class="work wrap" id="work" aria-labelledby="work-heading">
+    <div class="work-head">
+      <h2 id="work-heading">Work</h2>
+      <p>Each bar shows a project's parts in the order work moves through them, colored by the key above. Select a project for details.</p>
+    </div>
+
+    <ul class="projects">
+      <li class="project">
+        <h3>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-rag">
+            <span><span class="pname">RAG Portal</span><span class="psum">Ask questions about your own documents</span></span>
+            <span class="path" aria-hidden="true"><span data-kind="ui">Streamlit</span><span data-kind="backend">FastAPI</span><span data-kind="backend">LangChain</span><span data-kind="backend">ChromaDB</span><span data-kind="ai">Ollama</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="detail" id="p-rag"><div class="detail-inner"><div class="detail-body"><div>
+          <p>Upload PDF or TXT files and ask questions about them. A locally hosted model answers, and each answer shows the passages it came from. Everything runs in Docker containers, so no document leaves the machine.</p>
+          <dl><dt>Stack</dt><dd>FastAPI, LangChain, Ollama, ChromaDB, Streamlit, Docker</dd></dl>
+          <a class="link" href="https://github.com/Khan-Fazal-sys/rag_portal" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+        </div></div></div></div>
+      </li>
+
+      <li class="project">
+        <h3>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-churn">
+            <span><span class="pname">Customer Churn Predictor</span><span class="psum">Predict which customers are about to leave</span></span>
+            <span class="path" aria-hidden="true"><span data-kind="backend">FastAPI</span><span data-kind="ai">XGBoost model</span><span data-kind="ai">MLflow tracking</span><span data-kind="backend">GitHub Actions</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="detail" id="p-churn"><div class="detail-inner"><div class="detail-body"><div>
+          <p>An end-to-end ML project. A gradient boosting model is served through a REST API, every training run is tracked in MLflow, and tests run in CI on each push.</p>
+          <dl><dt>Stack</dt><dd>Python, XGBoost, FastAPI, MLflow, Docker, GitHub Actions</dd></dl>
+          <a class="link" href="https://github.com/Khan-Fazal-sys/churn_prediction" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+        </div></div></div></div>
+      </li>
+
+      <li class="project">
+        <h3>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-autumn">
+            <span><span class="pname">Autumn Journal</span><span class="psum">A private journal for Android, iOS and web</span></span>
+            <span class="path" aria-hidden="true"><span data-kind="ui">Expo app</span><span data-kind="security">Supabase auth</span><span data-kind="backend">Postgres</span><span data-kind="security">Signed photo URLs</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="detail" id="p-autumn"><div class="detail-inner"><div class="detail-body"><div>
+          <p>A cross-platform journaling app with mood tracking and favourites. Photos stay in private storage and are only ever served through short-lived signed URLs.</p>
+          <dl><dt>Stack</dt><dd>TypeScript, React Native, Expo, Supabase, Postgres</dd></dl>
+          <a class="link" href="https://github.com/Khan-Fazal-sys/autumn_mobile_app" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+        </div></div></div></div>
+      </li>
+
+      <li class="project">
+        <h3>
+          <button class="row" type="button" aria-expanded="false" aria-controls="p-unet">
+            <span><span class="pname">U-Net from Scratch</span><span class="psum">The original segmentation paper, reimplemented</span></span>
+            <span class="path" aria-hidden="true"><span data-kind="backend">Image loader</span><span data-kind="ai">U-Net in PyTorch</span><span data-kind="ai">Dice and IoU</span><span data-kind="backend">Unit tests</span></span>
+            <span class="toggle" aria-hidden="true"></span>
+          </button>
+        </h3>
+        <div class="detail" id="p-unet"><div class="detail-inner"><div class="detail-body"><div>
+          <p>A PyTorch implementation of the original U-Net paper for binary segmentation, with scripts for training, evaluation and prediction, and unit tests for the model.</p>
+          <dl><dt>Stack</dt><dd>PyTorch, computer vision, pytest</dd></dl>
+          <a class="link" href="https://github.com/Khan-Fazal-sys/U-Net-implementation" target="_blank" rel="noopener noreferrer">View the code on GitHub</a>
+        </div></div></div></div>
+      </li>
+    </ul>
+
+    <p class="more"><a class="link" href="https://github.com/Khan-Fazal-sys?tab=repositories" target="_blank" rel="noopener noreferrer">All projects on GitHub</a></p>
+  </section>
+</main>
+
+<script>
+  document.querySelectorAll('.project .row').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest('.project');
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+  });
+</script>
+</body>
+</html>
