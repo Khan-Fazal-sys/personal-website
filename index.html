@@ -848,34 +848,20 @@
     }
 
     /* ============================================================
-       GITHUB INTELLIGENCE (filled in by js/github/)
+       GITHUB
        ============================================================ */
     .gh-card {
-      min-width: 0;                           /* let long repo names wrap inside grid tracks */
+      display: grid;
+      gap: 1.5rem;
       background: rgba(18, 26, 36, 0.5);
       border-radius: 20px;
       padding: 1.5rem 1.2rem;
       border: 1px solid rgba(255, 255, 255, 0.04);
     }
-    #github h3 { font-size: clamp(1.1rem, 3vw, 1.3rem); }
-    #github h4 { font-weight: 600; letter-spacing: -0.01em; }
-    #github time { white-space: nowrap; }
-    #github .gh-card a:not(.btn),
-    .gh-repo a {
-      color: #a8c7f5;
-      text-decoration: none;
-      overflow-wrap: anywhere;
-      transition: color 0.25s ease;
-    }
-    #github .gh-card a:not(.btn):hover,
-    .gh-repo a:hover { color: #ffffff; text-decoration: underline; }
-    .gh-note, .gh-empty, .gh-status { color: #a8c7f5; font-size: 0.85rem; }
-
-    /* Profile overview */
-    .gh-profile { display: grid; gap: 1.5rem; }
     .gh-identity { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.2rem; }
     .gh-identity .btn { grid-column: 1 / -1; justify-self: start; }
     .gh-avatar {
+      position: relative;
       width: 88px; height: 88px;
       border-radius: 50%;
       overflow: hidden;
@@ -885,151 +871,15 @@
       border: 2px solid rgba(59, 130, 246, 0.35);
       color: #a8c7f5;
     }
-    .gh-avatar img { width: 100%; height: 100%; display: block; }
     .gh-avatar svg { width: 44px; height: 44px; }
+    .gh-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; }  /* covers the icon once loaded */
     .gh-handle { color: #a8c7f5; font-size: 0.9rem; }
     .gh-bio { color: #d4e2f3; margin-top: 0.4rem; }
-    .gh-people-slot { display: flex; flex-wrap: wrap; gap: 1.2rem 2.5rem; }
-    .gh-people-slot:empty { display: none; }
-    .gh-people h4 { font-size: 0.85rem; color: #a8c7f5; margin-bottom: 0.4rem; }
-    .gh-people ul { display: flex; list-style: none; }
-    .gh-people li + li { margin-left: -8px; }
-    .gh-people li a { display: block; border-radius: 50%; transition: translate 0.2s ease; }
-    .gh-people li a:hover, .gh-people li a:focus-visible { translate: 0 -3px; }
-    .gh-people img {
-      display: block;
-      width: 36px; height: 36px;
-      border-radius: 50%;
-      border: 2px solid #111820;
-      background: #1f2937;
-    }
-    .gh-more { display: inline-block; margin-top: 0.3rem; font-size: 0.85rem; }
-
-    /* Statistics */
-    .gh-live { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
-    .gh-live[hidden] { display: none; }
-    .gh-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
-    .gh-stat {
-      background: rgba(18, 26, 36, 0.7);
-      border-radius: 16px;
-      padding: 1rem 1.2rem;
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      transition: border-color 0.2s ease;
-    }
-    .gh-stat:hover { border-color: rgba(59, 130, 246, 0.35); }
-    .gh-stats > :first-child { grid-column: 1 / -1; }
-    .gh-stat dt { font-size: 0.85rem; color: #a8c7f5; }
-    .gh-stat-value { font-size: clamp(1.5rem, 5vw, 2rem); font-weight: 700; line-height: 1.25; color: #ffffff; }
-    .gh-stat-note { font-size: 0.8rem; color: #c9ddf3; }
-
-    /* Featured repositories (extends .project-card) */
-    .gh-featured h3 { margin-bottom: 1rem; }
-    .gh-repo { display: flex; flex-direction: column; min-width: 0; }
-    .gh-repo h4 { font-size: 1.05rem; line-height: 1.35; }
-    .gh-repo p {
-      display: -webkit-box;
-      -webkit-box-orient: vertical;
-      -webkit-line-clamp: 3;
-      line-clamp: 3;
-      overflow: hidden;
-    }
-    .gh-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.3rem 0.9rem;
-      margin-top: auto;
-      font-size: 0.85rem;
-      color: #c9ddf3;
-    }
-    .gh-language { font-weight: 600; color: #eaeef2; }
-    .gh-count { display: inline-flex; align-items: center; gap: 0.3rem; }
-    .gh-count svg { width: 14px; height: 14px; color: #3b82f6; }
-
-    /* Languages, recent repositories, activity */
-    .gh-panels { display: grid; gap: 1.5rem; align-items: start; }
-    .gh-column { display: grid; gap: 1.5rem; min-width: 0; }
-    .gh-panels h3 { margin-bottom: 1rem; }
-    .gh-bars, .gh-rows, .gh-feed { list-style: none; }
-    .gh-bars li {
-      display: grid;
-      grid-template-columns: 1fr auto;         /* phones: name and value above a full-width bar */
-      align-items: center;
-      gap: 0.2rem 0.8rem;
-      min-height: 2rem;
-      font-size: 0.9rem;
-    }
-    .gh-bars li + li { margin-top: 0.5rem; }
-    .gh-bar-track { order: 1; grid-column: 1 / -1; }
-    .gh-bar-name { color: #eaeef2; }
-    .gh-bar-value { color: #c9ddf3; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .gh-bar-value strong { color: #ffffff; }
-    .gh-bar {
-      display: block;
-      width: var(--size);
-      height: 10px;
-      border-radius: 0 4px 4px 0;
-      background: #3b82f6;
-      transform-origin: left;
-      transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s;
-    }
-    .js .reveal:not(.in) .gh-bar { transform: scaleX(0); }
-    .gh-note { margin-top: 0.8rem; }
-    .gh-rows li {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 0 1rem;
-      padding: 0.55rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-      font-size: 0.95rem;
-    }
-    .gh-rows li:first-child { border-top: 0; padding-top: 0; }
-    .gh-rows li:last-child { padding-bottom: 0; }
-    .gh-row-name { font-weight: 600; }
-    .gh-row-meta { color: #c9ddf3; font-size: 0.85rem; }
-    .gh-feed li { position: relative; padding: 0 0 1.1rem 1.4rem; }
-    .gh-feed li:last-child { padding-bottom: 0; }
-    .gh-feed li::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0.45rem;
-      width: 10px; height: 10px;
-      border-radius: 50%;
-      background: #3b82f6;
-    }
-    .gh-feed li:not(:last-child)::after {
-      content: '';
-      position: absolute;
-      left: 4px; top: 1.3rem; bottom: -0.2rem;
-      width: 2px;
-      background: rgba(59, 130, 246, 0.25);
-    }
-    .gh-feed p { color: #d4e2f3; font-size: 0.95rem; overflow-wrap: anywhere; }
-    #github .gh-feed p a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }  /* links inside text: not color alone */
-    .gh-feed time { color: #a8c7f5; font-size: 0.82rem; }
-
-    /* Status line: loading, freshness, errors */
-    .gh-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem; margin-top: 1.5rem; }
-    .gh-footer:not(:has(.gh-status:not(:empty))) { display: none; }
-    .gh-retry[hidden] { display: none; }
-
-    /* Loading placeholders, sized like the content that replaces them */
-    @keyframes gh-pulse { 50% { opacity: 0.45; } }
-    .gh-skeleton {
-      background: rgba(148, 180, 220, 0.09);
-      border-radius: 8px;
-      animation: gh-pulse 1.6s ease-in-out infinite;
-    }
-    .gh-skeleton-people { display: flex; flex-wrap: wrap; gap: 1.2rem 2.5rem; }
-    .gh-skeleton-list { display: grid; gap: 0.8rem; }
-    .gh-skeleton.is-people { width: 176px; height: 92px; }
-    .gh-skeleton.is-stat { min-height: 92px; border-radius: 16px; }
-    .gh-skeleton.is-stat:first-child { min-height: 116px; }
-    .gh-skeleton.is-card { height: 245px; border-radius: 20px; }
-    .gh-skeleton.is-row { height: 2.7rem; }
-    .gh-skeleton.is-repo { height: 3rem; }
-    .gh-skeleton.is-entry { height: 4rem; }
+    .gh-facts { display: none; }              /* needs JS: the numbers come from GitHub */
+    .js .gh-facts { display: grid; gap: 0.6rem; }
+    .gh-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+    .gh-facts dt { font-size: 0.9rem; color: #a8c7f5; }
+    .gh-facts dd { font-size: 1.15rem; font-weight: 700; color: #ffffff; }
 
     /* ============================================================
        SECURITY & CERTS
@@ -1239,16 +1089,6 @@
       .timeline-item .year { min-width: 150px; white-space: nowrap; }
       .gh-card { padding: 1.5rem; }
       .gh-identity .btn { grid-column: 2; }
-      .gh-bars li { grid-template-columns: 8.5rem 1fr 6.5rem; }
-      .gh-bars li + li { margin-top: 0; }
-      .gh-bar-track { order: 0; grid-column: auto; }
-      .gh-skeleton.is-card { height: 265px; }
-      .gh-skeleton.is-row { height: 1.8rem; }
-      .gh-skeleton.is-repo { height: 1.85rem; }
-      .gh-skeleton.is-entry { height: 3.4rem; }
-      .gh-stats { grid-template-columns: repeat(6, 1fr); }
-      .gh-stats > * { grid-column: span 2; }
-      .gh-stats > :first-child, .gh-stats > :nth-child(2) { grid-column: span 3; }
       .contact-grid {
         grid-template-columns: 1fr 1.5fr;
         gap: 2.5rem;
@@ -1262,16 +1102,15 @@
       .project-grid { grid-template-columns: repeat(2, 1fr); gap: 2rem; }
       .skills-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
       .hero-actions { gap: 0.8rem; }
-      .gh-profile { grid-template-columns: 1fr auto; align-items: center; }
-      .gh-stats { grid-template-columns: repeat(5, 1fr); }
-      .gh-stats > :nth-child(n) { grid-column: auto; }
-      .gh-panels { grid-template-columns: repeat(2, 1fr); }
+      .gh-card { grid-template-columns: 1fr auto; align-items: center; }
+      .js .gh-facts { grid-auto-flow: column; gap: 2.5rem; padding-right: 1rem; }
+      .gh-facts div { display: block; }
+      .gh-facts dd { font-size: 1.5rem; }
       .btn { padding: 0.7rem 1.8rem; font-size: 0.95rem; }
     }
 
     @media (min-width: 1200px) {
       .project-grid { grid-template-columns: repeat(4, 1fr); }
-      .gh-skeleton.is-card { height: 320px; }
       .skills-grid  { grid-template-columns: repeat(6, 1fr); }
       .security-grid, .certs-grid { grid-template-columns: repeat(3, 1fr); }
     }
@@ -1674,60 +1513,33 @@
       </div>
     </section>
 
-    <!-- ===================== GITHUB INTELLIGENCE =====================
-         The profile card below is static, so the section works without JS or the API.
-         js/github/main.js fills every [data-gh] slot with live data. -->
+    <!-- ===================== GITHUB =====================
+         Static card. The inline script fills in the three facts, or removes them if GitHub is unavailable. -->
     <section id="github" aria-labelledby="github-heading" data-username="Khan-Fazal-sys">
       <div class="container">
-        <h2 id="github-heading">GitHub Intelligence</h2>
+        <h2 id="github-heading">GitHub</h2>
 
-        <div class="gh-card gh-profile">
+        <div class="gh-card">
           <div class="gh-identity">
-            <div class="gh-avatar" data-gh="avatar">
+            <div class="gh-avatar">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5 0 17.7 3.4 22.1 8.1 23.6c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.5 8.1-5.9 8.1-11.1C24 5.9 18.6.5 12 .5z"/></svg>
+              <img src="https://github.com/Khan-Fazal-sys.png?size=176" width="88" height="88" alt="" loading="lazy" decoding="async" />
             </div>
             <div>
-              <h3 data-gh="name">Fazal Khan</h3>
-              <p class="gh-handle">@Khan-Fazal-sys<span data-gh="since"></span></p>
-              <p class="gh-bio" data-gh="bio">My public repositories, languages and recent activity are on GitHub.</p>
+              <h3>Fazal Khan</h3>
+              <p class="gh-handle">@Khan-Fazal-sys</p>
+              <p class="gh-bio">I share my code and projects publicly on GitHub.</p>
             </div>
             <a class="btn btn-github" href="https://github.com/Khan-Fazal-sys" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.4.5 0 5.9 0 12.5 0 17.7 3.4 22.1 8.1 23.6c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.7-1.5 8.1-5.9 8.1-11.1C24 5.9 18.6.5 12 .5z"/></svg>
               View GitHub Profile
             </a>
           </div>
-          <div class="gh-people-slot" data-gh="people"></div>
-        </div>
-
-        <div class="gh-live" hidden>
-          <div data-gh="stats"></div>
-
-          <div class="gh-featured">
-            <h3>Featured repositories</h3>
-            <div data-gh="featured"></div>
-          </div>
-
-          <div class="gh-panels">
-            <div class="gh-column">
-              <div class="gh-card">
-                <h3>Programming languages</h3>
-                <div data-gh="languages"></div>
-              </div>
-              <div class="gh-card">
-                <h3>Recently updated</h3>
-                <div data-gh="recent"></div>
-              </div>
-            </div>
-            <div class="gh-card">
-              <h3>Recent activity</h3>
-              <div data-gh="activity"></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="gh-footer">
-          <p class="gh-status" role="status" tabindex="-1"></p>
-          <button class="btn btn-outline gh-retry" type="button" hidden>Try again</button>
+          <dl class="gh-facts">
+            <div><dt>Public repositories</dt><dd data-gh="repos">…</dd></div>
+            <div><dt>Main language</dt><dd data-gh="language">…</dd></div>
+            <div><dt>Last update</dt><dd data-gh="updated">…</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -2169,11 +1981,81 @@
         }).then(function () { setBusy(false); });
       });
     }
+
+    /* ---------- 10. GitHub facts: one public request, reused for 30 minutes ---------- */
+    var facts = document.querySelector('.gh-facts');
+    if (facts) {
+      var FACTS_KEY = 'gh-facts';
+      var savedFacts = null;
+      try { savedFacts = JSON.parse(localStorage.getItem(FACTS_KEY)); } catch (e) { /* storage blocked */ }
+
+      var dayLabel = function (iso) {
+        var then = new Date(iso);
+        var days = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(iso).setHours(0, 0, 0, 0)) / 864e5);
+        if (days < 1) return 'Today';
+        if (days === 1) return 'Yesterday';
+        if (days < 60) return days + ' days ago';
+        return then.toLocaleDateString('en', { month: 'short', year: 'numeric' });
+      };
+
+      var showFacts = function (data) {
+        var values = { repos: data.repos, language: data.language, updated: data.pushedAt && dayLabel(data.pushedAt) };
+        Object.keys(values).forEach(function (key) {
+          var slot = facts.querySelector('[data-gh="' + key + '"]');
+          if (values[key]) slot.textContent = values[key];
+          else slot.parentNode.remove();
+        });
+      };
+
+      /* Forks are other people's code, so they don't count towards language or last update */
+      var readFacts = function (repos) {
+        var own = repos.filter(function (repo) { return !repo.fork; });
+        var counts = {};
+        own.forEach(function (repo) {
+          if (repo.language) counts[repo.language] = (counts[repo.language] || 0) + 1;
+        });
+        return {
+          repos: repos.length === 100 ? '100+' : String(repos.length),   /* 100 = one full page */
+          language: Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0] || '',
+          pushedAt: own.length ? own[0].pushed_at : '',
+          savedAt: Date.now()
+        };
+      };
+
+      var loadFacts = function () {
+        var options = window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(10000) } : {};
+        var user = document.getElementById('github').dataset.username;
+        fetch('https://api.github.com/users/' + user + '/repos?per_page=100&sort=pushed', options)
+          .then(function (res) {
+            if (!res.ok) throw new Error('GitHub returned ' + res.status);
+            return res.json();
+          })
+          .then(function (repos) {
+            var data = readFacts(repos);
+            try { localStorage.setItem(FACTS_KEY, JSON.stringify(data)); } catch (e) { /* storage blocked */ }
+            showFacts(data);
+          })
+          .catch(function () {                 /* offline or over GitHub's limit: older facts, else just the card */
+            if (savedFacts) showFacts(savedFacts);
+            else facts.remove();
+          });
+      };
+
+      if (savedFacts && Date.now() - savedFacts.savedAt < 30 * 60 * 1000) {
+        showFacts(savedFacts);
+      } else if ('IntersectionObserver' in window) {
+        var factsObserver = new IntersectionObserver(function (entries) {
+          if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
+          factsObserver.disconnect();
+          loadFacts();
+        }, { rootMargin: '600px 0px' });
+        factsObserver.observe(facts);
+      } else {
+        loadFacts();
+      }
+    }
   })();
   </script>
-
-  <!-- GitHub section: live data from the GitHub REST API (deferred, loads data near the viewport) -->
-  <script type="module" src="js/github/main.js"></script>
 
   <!-- Google tag (gtag.js) — kept verbatim per spec -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-MXT9XTXQZT"></script>
